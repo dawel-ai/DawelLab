@@ -1,0 +1,117 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Lab DawelLab" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: Lab
+        - generic [ref=e8]: DawelLab
+      - generic [ref=e9]:
+        - navigation "Primary" [ref=e10]:
+          - link "Home" [ref=e169] [cursor=pointer]:
+            - /url: /
+          - link "Notes" [ref=e170] [cursor=pointer]:
+            - /url: /notes
+          - link "Projects" [ref=e171] [cursor=pointer]:
+            - /url: /projects
+          - link "Now" [ref=e172] [cursor=pointer]:
+            - /url: /now
+          - link "About" [ref=e173] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e16]:
+          - button "More" [ref=e174] [cursor=pointer]:
+            - generic [ref=e19]: More
+          - group "Theme" [ref=e20]:
+            - button "Light" [ref=e175] [cursor=pointer]
+            - button "Dark" [pressed] [ref=e176] [cursor=pointer]
+          - group "Language" [ref=e23]:
+            - button "中文" [ref=e24] [cursor=pointer]
+            - button "English" [active] [pressed] [ref=e25] [cursor=pointer]
+  - main [ref=e26]:
+    - generic [ref=e28]:
+      - generic [ref=e30]:
+        - heading "Search" [level=1] [ref=e177]
+        - paragraph [ref=e32]: Loads search-index.json at build time and filters in the browser — no backend or third-party search.
+      - generic [ref=e33]:
+        - generic [ref=e34]: Query
+        - searchbox "Query" [ref=e178]: LLM
+        - paragraph [ref=e36]: 「LLM」→ 5 results
+      - list [ref=e50]:
+        - listitem [ref=e179]:
+          - generic [ref=e180]:
+            - generic [ref=e181]: Note
+            - generic [ref=e182]: ·
+            - time [ref=e183]: May 18, 2026
+          - link "从大模型到 Agent：AI 从回答问题走向完成目标" [ref=e184] [cursor=pointer]:
+            - /url: /notes/agent-llm-capability-boundaries
+          - paragraph [ref=e185]: 大模型解决认知生成问题，Agent 解决目标闭环问题。本文讨论大模型与 Agent 的能力边界、Agent+模型范式的演化，以及这条路线与 AGI、世界模型之间的关系。
+          - generic [ref=e186]:
+            - generic [ref=e187]: LLM
+            - generic [ref=e188]: Agent
+            - generic [ref=e189]: AGI
+            - generic [ref=e190]: World Model
+            - generic [ref=e191]: AI Infra
+        - listitem [ref=e192]:
+          - generic [ref=e193]:
+            - generic [ref=e194]: Note
+            - generic [ref=e195]: ·
+            - time [ref=e196]: May 12, 2026
+          - link "Cursor / Claude Code / Codex 改变了什么" [ref=e197] [cursor=pointer]:
+            - /url: /notes/ai-coding-workflow
+          - paragraph [ref=e198]: 工具链把「写代码」拆成「定义上下文 + 审查 diff」；工程纪律反而更重要。
+          - generic [ref=e199]:
+            - generic [ref=e200]: Cursor
+            - generic [ref=e201]: Claude Code
+            - generic [ref=e202]: Codex
+            - generic [ref=e203]: LLM Ops
+        - listitem [ref=e204]:
+          - generic [ref=e205]:
+            - generic [ref=e206]: Industry
+            - generic [ref=e207]: ·
+            - time [ref=e208]: May 12, 2026
+          - link "大模型能力边界与迭代路径" [ref=e209] [cursor=pointer]:
+            - /url: /industry/llm-capability-boundaries
+          - paragraph [ref=e210]: 从上下文窗口、工具调用到多模态——模型迭代的主线仍是能力边界扩展与成本曲线的博弈。
+          - generic [ref=e211]:
+            - generic [ref=e212]: LLM
+            - generic [ref=e213]: LLM
+            - generic [ref=e214]: AI Infra
+            - generic [ref=e215]: Engineering Practice
+        - listitem [ref=e216]:
+          - generic [ref=e217]:
+            - generic [ref=e218]: Project
+            - generic [ref=e219]: ·
+            - time [ref=e220]: Apr 18, 2026
+          - link "OpsPilot" [ref=e221] [cursor=pointer]:
+            - /url: /projects/opspilot
+          - paragraph [ref=e222]: 面向运维与可观测性的自动化实验：小步动作、强审计、可回放。
+          - generic [ref=e223]:
+            - generic [ref=e224]: OpsPilot
+            - generic [ref=e225]: LLM Ops
+            - generic [ref=e226]: AI Infra
+        - listitem [ref=e227]:
+          - generic [ref=e228]:
+            - generic [ref=e229]: Update
+            - generic [ref=e230]: ·
+            - time [ref=e231]: May 9, 2026
+          - link "OpsPilot 的长期价值" [ref=e232] [cursor=pointer]:
+            - /url: /now
+          - paragraph [ref=e233]: 运维自动化的复利来自可观测输入 + 可控动作空间，而不是「再多一个聊天机器人」。
+          - generic [ref=e234]:
+            - generic [ref=e235]: OpsPilot
+            - generic [ref=e236]: LLM Ops
+  - contentinfo [ref=e37]:
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - paragraph [ref=e41]: DawelLab
+        - paragraph [ref=e42]: "Personal lab and public knowledge base: AI infra, agent workflows, quant systems, engineering practice, and industry signals."
+      - generic [ref=e43]:
+        - navigation "Links" [ref=e237]:
+          - link "GitHub" [ref=e45] [cursor=pointer]:
+            - /url: "#"
+          - link "Email" [ref=e46] [cursor=pointer]:
+            - /url: mailto:hello@example.com
+          - link "RSS" [ref=e47] [cursor=pointer]:
+            - /url: /rss.xml
+          - link "About" [ref=e238] [cursor=pointer]:
+            - /url: /about
+        - paragraph [ref=e49]: © 2026 DawelLab

@@ -1,0 +1,133 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Lab DawelLab" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: Lab
+        - generic [ref=e8]: DawelLab
+      - generic [ref=e9]:
+        - navigation "Primary" [ref=e10]:
+          - link "首页" [ref=e11] [cursor=pointer]:
+            - /url: /
+          - link "技术笔记" [ref=e12] [cursor=pointer]:
+            - /url: /notes
+          - link "项目" [ref=e13] [cursor=pointer]:
+            - /url: /projects
+          - link "近况" [ref=e14] [cursor=pointer]:
+            - /url: /now
+          - link "关于" [ref=e15] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e16]:
+          - button "更多" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 更多
+          - group "Theme" [ref=e20]:
+            - button "浅色" [ref=e21] [cursor=pointer]
+            - button "深色" [active] [pressed] [ref=e22] [cursor=pointer]
+          - group "Language" [ref=e23]:
+            - button "中文" [pressed] [ref=e24] [cursor=pointer]
+            - button "English" [ref=e25] [cursor=pointer]
+  - main [ref=e26]:
+    - generic [ref=e28]:
+      - generic [ref=e30]:
+        - heading "行业观察" [level=1] [ref=e31]
+        - paragraph [ref=e32]: 跟踪大模型与 Agent 方向的技术迭代、产品变化和产业信号。
+      - region "大模型" [ref=e33]:
+        - generic [ref=e35]:
+          - heading "大模型" [level=2] [ref=e36]
+          - paragraph [ref=e37]: 记录大模型的最新迭代路径、技术路线、训练与推理基础设施、能力边界、产品化趋势。
+        - list [ref=e38]:
+          - listitem [ref=e39]:
+            - article [ref=e40]:
+              - generic [ref=e41]:
+                - generic [ref=e42]: Industry
+                - generic [ref=e43]: ·
+                - generic [ref=e44]: 大模型
+                - generic [ref=e45]: ·
+                - time [ref=e46]: 2026年5月12日
+              - heading "大模型能力边界与迭代路径" [level=2] [ref=e47]:
+                - link "大模型能力边界与迭代路径" [ref=e48] [cursor=pointer]:
+                  - /url: /industry/llm-capability-boundaries
+              - paragraph [ref=e49]: 从上下文窗口、工具调用到多模态——模型迭代的主线仍是能力边界扩展与成本曲线的博弈。
+              - generic [ref=e50]:
+                - link "LLM" [ref=e51] [cursor=pointer]:
+                  - /url: /tags/LLM
+                - link "AI Infra" [ref=e52] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+                - link "Engineering Practice" [ref=e53] [cursor=pointer]:
+                  - /url: /tags/Engineering%20Practice
+          - listitem [ref=e54]:
+            - article [ref=e55]:
+              - generic [ref=e56]:
+                - generic [ref=e57]: Industry
+                - generic [ref=e58]: ·
+                - generic [ref=e59]: 大模型
+                - generic [ref=e60]: ·
+                - time [ref=e61]: 2026年5月10日
+              - heading "AI Infra 与模型训练 / 推理基础设施观察" [level=2] [ref=e62]:
+                - link "AI Infra 与模型训练 / 推理基础设施观察" [ref=e63] [cursor=pointer]:
+                  - /url: /industry/ai-infra-startups-observation
+              - paragraph [ref=e64]: 推理网关、训练与推理混部、评测与合成数据——大模型 infra 层的胜负手在可迁移性与 SLA。
+              - generic [ref=e65]:
+                - link "AI Infra Startups" [ref=e66] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra%20Startups
+                - link "Quant Platforms" [ref=e67] [cursor=pointer]:
+                  - /url: /tags/Quant%20Platforms
+      - region "Agent" [ref=e68]:
+        - generic [ref=e70]:
+          - heading "Agent" [level=2] [ref=e71]
+          - paragraph [ref=e72]: 记录 Agent 框架、Agent Infra、工具调用、记忆、工作流、评估、安全边界，以及 Agent 正在解决什么问题。
+        - list [ref=e73]:
+          - listitem [ref=e74]:
+            - article [ref=e75]:
+              - generic [ref=e76]:
+                - generic [ref=e77]: Industry
+                - generic [ref=e78]: ·
+                - generic [ref=e79]: Agent
+                - generic [ref=e80]: ·
+                - time [ref=e81]: 2026年5月8日
+              - heading "Agent Infra 与框架演进观察" [level=2] [ref=e82]:
+                - link "Agent Infra 与框架演进观察" [ref=e83] [cursor=pointer]:
+                  - /url: /industry/agent-infra-framework-evolution
+              - paragraph [ref=e84]: 记忆、工具网关、工作流编排与评测——Agent 基础设施正在从 demo 脚本走向可运维服务。
+              - generic [ref=e85]:
+                - link "Agent Infra" [ref=e86] [cursor=pointer]:
+                  - /url: /tags/Agent%20Infra
+                - link "AI Infra" [ref=e87] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+                - link "Engineering Practice" [ref=e88] [cursor=pointer]:
+                  - /url: /tags/Engineering%20Practice
+          - listitem [ref=e89]:
+            - article [ref=e90]:
+              - generic [ref=e91]:
+                - generic [ref=e92]: Industry
+                - generic [ref=e93]: ·
+                - generic [ref=e94]: Agent
+                - generic [ref=e95]: ·
+                - time [ref=e96]: 2026年5月3日
+              - heading "AI Agent 产品正在改变什么" [level=2] [ref=e97]:
+                - link "AI Agent 产品正在改变什么" [ref=e98] [cursor=pointer]:
+                  - /url: /industry/ai-agent-products-observation
+              - paragraph [ref=e99]: 从「聊天窗口」走向「任务自动化」：产品形态收敛在连接器、记忆与审计三件事上。
+              - generic [ref=e100]:
+                - link "AI Agent Products" [ref=e101] [cursor=pointer]:
+                  - /url: /tags/AI%20Agent%20Products
+                - link "OpenAI" [ref=e102] [cursor=pointer]:
+                  - /url: /tags/OpenAI
+                - link "Anthropic" [ref=e103] [cursor=pointer]:
+                  - /url: /tags/Anthropic
+  - contentinfo [ref=e104]:
+    - generic [ref=e106]:
+      - generic [ref=e107]:
+        - paragraph [ref=e108]: DawelLab
+        - paragraph [ref=e109]: 个人技术实验室与公开知识库：AI Infra、Agent Workflow、Quant System、工程实践与行业信号。
+      - generic [ref=e110]:
+        - navigation "链接" [ref=e111]:
+          - link "GitHub" [ref=e112] [cursor=pointer]:
+            - /url: "#"
+          - link "Email" [ref=e113] [cursor=pointer]:
+            - /url: mailto:hello@example.com
+          - link "RSS" [ref=e114] [cursor=pointer]:
+            - /url: /rss.xml
+          - link "关于" [ref=e115] [cursor=pointer]:
+            - /url: /about
+        - paragraph [ref=e116]: © 2026 DawelLab

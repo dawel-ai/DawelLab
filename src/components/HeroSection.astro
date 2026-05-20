@@ -1,0 +1,69 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const roles = [
+  'AI Infra',
+  'Agent Workflow',
+  'Quant System Builder',
+  'Engineering Practice',
+] as const;
+---
+
+<section class:list={['relative', className]}>
+  <div class="surface-card relative overflow-hidden p-6 sm:p-8 lg:p-10">
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--surface-elevated)] via-transparent to-transparent opacity-80"
+      aria-hidden="true"
+    />
+
+    <div class="relative space-y-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">DawelLab</p>
+
+      <div class="space-y-4">
+        <h1
+          class="text-balance text-3xl font-semibold tracking-tight text-theme sm:text-4xl lg:text-[2.5rem] lg:leading-tight"
+          data-i18n="home.heroTitle"
+        >
+          面向 AI 基础设施、智能体、量化系统与技术观察的个人实验室。
+        </h1>
+        <p
+          class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+          data-i18n="home.heroSubtitle"
+        >
+          记录我的技术构建、行业观察、项目日志和思考轨迹。公开知识库与个人研发控制台，而非传统博客排版。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        {
+          roles.map((r) => (
+            <span class="tag-badge rounded-full px-3 py-1 text-xs font-medium normal-case">
+              {r}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href="/notes"
+          class="inline-flex items-center justify-center rounded-full border border-theme bg-surface-elevated px-5 py-2.5 text-sm font-medium text-theme transition-colors hover:border-theme hover:bg-surface-hover"
+          data-i18n="home.readNotes"
+        >
+          阅读笔记
+        </a>
+        <a
+          href="/projects"
+          class="inline-flex items-center justify-center rounded-full border border-theme-subtle bg-transparent px-5 py-2.5 text-sm font-medium text-muted transition-colors hover:border-theme hover:text-theme-secondary"
+          data-i18n="home.viewProjects"
+        >
+          查看项目
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

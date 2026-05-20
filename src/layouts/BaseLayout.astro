@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Container from '../components/Container.astro';
+import { initSitePrefsScript } from '../lib/site-prefs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 绝对 URL，或站内以 `/` 开头的路径 */
+  image?: string;
+  /** 规范链接：绝对 URL 或以 `/` 开头的 pathname */
+  canonical?: string;
+  /** Open Graph type，默认 website */
+  ogType?: string;
+  /** 覆盖 main Container 的 padding 等 */
+  mainContainerClass?: string;
+}
+
+const {
+  title = 'DawelLab',
+  description = 'Personal lab for AI infra, agents, quant systems, and technology observations.',
+  image,
+  canonical,
+  ogType = 'website',
+  mainContainerClass,
+} = Astro.props;
+
+const site = Astro.site ? new URL(Astro.site) : new URL('https://dawellab.pages.dev');
+const canonicalUrl = (() => {
+  if (canonical?.startsWith('http')) return new URL(canonical);
+  if (canonical?.startsWith('/')) return new URL(canonical, site);
+  return new URL(Astro.url.pathname, site);
+})();
+
+const ogImageUrl = (() => {
+  if (!image) return new URL('/favicon.svg', site).href;
+  if (image.startsWith('http')) return image;
+  return new URL(image.startsWith('/') ? image : `/${image}`, site).href;
+})();
+
+const pageTitle = title.includes('DawelLab') ? title : `${title} | DawelLab`;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={initSitePrefsScript} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content="DawelLab" />
+    <meta property="og:locale" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body class="text-theme">
+    <div class="flex min-h-dvh flex-col">
+      {Astro.slots.has('header') ? <slot name="header" /> : <SiteHeader />}
+
+      <main class="flex-1 w-full">
+        <Container class:list={['py-10 sm:py-14 lg:py-16', mainContainerClass]}>
+          <slot />
+        </Container>
+      </main>
+
+      {Astro.slots.has('footer') ? <slot name="footer" /> : <SiteFooter />}
+    </div>
+
+    <script>
+      import '../scripts/site-controls.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { tagToParam } from '../../lib/tagUrl';
+import { getAllUniqueTags } from '../../lib/getAllTags';
+import { collectionEntryPublicPublished } from '../../lib/contentFilters';
+
+export async function getStaticPaths() {
+  const tags = await getAllUniqueTags();
+  return tags.map((decodedTag) => ({
+    params: { tag: tagToParam(decodedTag) },
+    props: { decodedTag },
+  }));
+}
+
+const { decodedTag } = Astro.props as { decodedTag: string };
+
+const [notes, industry, projects, updates] = await Promise.all([
+  getCollection('notes', collectionEntryPublicPublished),
+  getCollection('industry', collectionEntryPublicPublished),
+  getCollection('projects', collectionEntryPublicPublished),
+  getCollection('updates', collectionEntryPublicPublished),
+]);
+
+const hasTag = (tags: string[] | undefined) =>
+  (tags ?? []).some((t) => t.trim() === decodedTag);
+const hasTagProject = (tags: string[] | undefined, related: string[] | undefined) =>
+  hasTag(tags) || hasTag(related);
+
+const byDate = <T extends { data: { date: Date } }>(a: T, b: T) =>
+  b.data.date.getTime() - a.data.date.getTime();
+
+const noteHits = notes.filter((e) => hasTag(e.data.tags)).sort(byDate);
+const industryHits = industry.filter((e) => hasTag(e.data.tags)).sort(byDate);
+const projectHits = projects
+  .filter((e) => hasTagProject(e.data.tags, e.data.relatedTags))
+  .sort(byDate);
+const updateHits = updates.filter((e) => hasTag(e.data.tags)).sort(byDate);
+---
+
+<BaseLayout
+  title={`Tag: ${decodedTag} — DawelLab`}
+  description={`包含标签「${decodedTag}」的笔记、行业观察、项目与动态。`}
+  canonical={`/tags/${tagToParam(decodedTag)}`}
+>
+  <div class="space-y-12">
+    <SectionHeader
+      title={decodedTag}
+      titleId="tag-heading"
+      variant="page"
+      description="跨内容类型聚合；仅展示已发布、可公开且已 review 的条目。"
+      action={{ label: 'All tags', href: '/tags' }}
+    />
+
+    {
+      noteHits.length > 0 && (
+        <section class="space-y-4" aria-labelledby="tag-notes">
+          <h2 id="tag-notes" class="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">
+            Notes
+          </h2>
+          <ul class="grid gap-4 md:grid-cols-2">
+            {noteHits.map((entry) => (
+              <li>
+                <ArticleCard
+                  href={`/notes/${entry.id}`}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  date={entry.data.date}
+                  tags={entry.data.tags}
+                  featured={entry.data.featured}
+                  type="Note"
+                  compact
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      industryHits.length > 0 && (
+        <section class="space-y-4" aria-labelledby="tag-industry">
+          <h2 id="tag-industry" class="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">
+            Industry
+          </h2>
+          <ul class="grid gap-4 md:grid-cols-2">
+            {industryHits.map((entry) => (
+              <li>
+                <ArticleCard
+                  href={`/industry/${entry.id}`}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  date={entry.data.date}
+                  tags={entry.data.tags}
+                  type="Industry"
+                  compact
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      projectHits.length > 0 && (
+        <section class="space-y-4" aria-labelledby="tag-projects">
+          <h2 id="tag-projects" class="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">
+            Projects
+          </h2>
+          <ul class="grid gap-4 md:grid-cols-2">
+            {projectHits.map((entry) => (
+              <li>
+                <ArticleCard
+                  href={`/projects/${entry.id}`}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  date={entry.data.date}
+                  tags={[...new Set([...(entry.data.tags ?? []), ...(entry.data.relatedTags ?? [])])]}
+                  type="Project"
+                  compact
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      updateHits.length > 0 && (
+        <section class="space-y-4" aria-labelledby="tag-updates">
+          <h2 id="tag-updates" class="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">
+            Updates
+          </h2>
+          <ul class="grid gap-4 md:grid-cols-2">
+            {updateHits.map((entry) => (
+              <li>
+                <ArticleCard
+                  href="/now"
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  date={entry.data.date}
+                  tags={entry.data.tags}
+                  type="Update"
+                  compact
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      noteHits.length === 0 &&
+        industryHits.length === 0 &&
+        projectHits.length === 0 &&
+        updateHits.length === 0 && (
+          <p class="text-sm text-zinc-500">该标签下暂无已发布内容。</p>
+        )
+    }
+  </div>
+</BaseLayout>

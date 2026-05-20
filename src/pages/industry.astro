@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { collectionEntryPublicPublished, sortByDateDesc } from '../lib/contentFilters';
+
+const entries = sortByDateDesc(
+  await getCollection('industry', collectionEntryPublicPublished),
+);
+
+const llmEntries = entries.filter((e) => e.data.industryTrack === 'llm');
+const agentEntries = entries.filter((e) => e.data.industryTrack === 'agent');
+---
+
+<BaseLayout title="Industry — DawelLab" description="行业观察与市场结构笔记。" canonical="/industry">
+  <div class="space-y-14 sm:space-y-16">
+    <SectionHeader
+      title="行业观察"
+      titleKey="pages.industry.title"
+      titleId="industry-page-heading"
+      variant="page"
+      description="跟踪大模型与 Agent 方向的技术迭代、产品变化和产业信号。"
+      descriptionKey="pages.industry.description"
+    />
+
+    <section
+      class="rounded-2xl border border-theme-subtle bg-surface/40 p-5 sm:p-6 lg:p-8"
+      aria-labelledby="industry-llm-heading"
+    >
+      <SectionHeader
+        title="大模型"
+        titleKey="pages.industry.llmTitle"
+        titleId="industry-llm-heading"
+        description="记录大模型的最新迭代路径、技术路线、训练与推理基础设施、能力边界、产品化趋势。"
+        descriptionKey="pages.industry.llmDesc"
+      />
+      {
+        llmEntries.length > 0 ? (
+          <ul class="grid gap-4 md:grid-cols-2">
+            {llmEntries.map((entry) => (
+              <li>
+                <ArticleCard
+                  href={`/industry/${entry.id}`}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  date={entry.data.date}
+                  tags={entry.data.tags}
+                  type="Industry"
+                  track="llm"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-sm text-muted" data-i18n="pages.industry.llmEmpty">
+            大模型板块暂无已发布内容。
+          </p>
+        )
+      }
+    </section>
+
+    <section
+      class="rounded-2xl border border-theme-subtle bg-surface/40 p-5 sm:p-6 lg:p-8"
+      aria-labelledby="industry-agent-heading"
+    >
+      <SectionHeader
+        title="Agent"
+        titleKey="pages.industry.agentTitle"
+        titleId="industry-agent-heading"
+        description="记录 Agent 框架、Agent Infra、工具调用、记忆、工作流、评估、安全边界，以及 Agent 正在解决什么问题。"
+        descriptionKey="pages.industry.agentDesc"
+      />
+      {
+        agentEntries.length > 0 ? (
+          <ul class="grid gap-4 md:grid-cols-2">
+            {agentEntries.map((entry) => (
+              <li>
+                <ArticleCard
+                  href={`/industry/${entry.id}`}
+                  title={entry.data.title}
+                  summary={entry.data.summary}
+                  date={entry.data.date}
+                  tags={entry.data.tags}
+                  type="Industry"
+                  track="agent"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-sm text-muted" data-i18n="pages.industry.agentEmpty">
+            Agent 板块暂无已发布内容。
+          </p>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>

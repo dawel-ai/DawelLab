@@ -1,0 +1,71 @@
+---
+import TagBadge from './TagBadge.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  projectStatus: 'active' | 'paused' | 'archived' | 'experimental';
+  techStack: string[];
+  tags: string[];
+}
+
+const { href, title, summary, projectStatus, techStack, tags } = Astro.props;
+
+const statusLabel: Record<typeof projectStatus, string> = {
+  active: 'Active',
+  paused: 'Paused',
+  archived: 'Archived',
+  experimental: 'Experimental',
+};
+
+const statusClass: Record<typeof projectStatus, string> = {
+  active: 'border-theme bg-surface-elevated text-theme-secondary',
+  paused: 'border-theme-subtle bg-surface text-muted',
+  archived: 'border-theme-subtle bg-transparent text-muted-faint',
+  experimental: 'border-theme bg-surface text-muted',
+};
+---
+
+<article class="surface-card flex h-full flex-col p-5 sm:p-6">
+  <div class="flex items-start justify-between gap-3">
+    <h2 class="text-lg font-semibold tracking-tight text-theme-secondary">
+      <a href={href} class="transition-colors hover:text-theme">{title}</a>
+    </h2>
+    <span
+      class:list={[
+        'shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide',
+        statusClass[projectStatus],
+      ]}
+    >
+      {statusLabel[projectStatus]}
+    </span>
+  </div>
+
+  <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">
+    {summary}
+  </p>
+
+  {
+    techStack?.length > 0 && (
+      <div class="mt-4">
+        <p class="text-[11px] font-medium uppercase tracking-wider text-muted-faint">Stack</p>
+        <div class="mt-2 flex flex-wrap gap-1.5">
+          {techStack.map((t) => (
+            <TagBadge tag={t} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
+    tags?.length > 0 && (
+      <div class="mt-3 flex flex-wrap gap-1.5 border-t border-theme-subtle pt-3">
+        {tags.map((t) => (
+          <TagBadge tag={t} />
+        ))}
+      </div>
+    )
+  }
+</article>

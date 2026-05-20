@@ -1,0 +1,61 @@
+---
+interface UpdateItem {
+  title: string;
+  summary: string;
+  date: Date;
+}
+
+interface Props {
+  items: UpdateItem[];
+  /** 更紧凑的首页变体 */
+  dense?: boolean;
+}
+
+const { items, dense = false } = Astro.props;
+---
+
+<div class:list={['space-y-0', dense && 'surface-card p-4 sm:p-5']}>
+  {
+    items.map((item, index) => (
+      <div
+        class:list={[
+          'flex gap-4',
+          index < items.length - 1 && (dense ? 'pb-6' : 'pb-8'),
+        ]}
+      >
+        <div class="flex w-8 shrink-0 flex-col items-center sm:w-9">
+          <span
+            class="mt-2 h-2 w-2 shrink-0 rounded-full border border-theme bg-surface-elevated shadow-[0_0_0_4px_var(--bg)]"
+            aria-hidden="true"
+          />
+          {index < items.length - 1 && (
+            <span
+              class="mt-2 w-px flex-1 bg-gradient-to-b from-[var(--border)] to-transparent"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+        <div
+          class:list={[
+            'min-w-0 flex-1',
+            !dense && index < items.length - 1 && 'border-b border-theme-subtle pb-8',
+            dense && index < items.length - 1 && 'border-b border-theme-subtle pb-6',
+          ]}
+        >
+          <time
+            class="block text-[11px] font-medium uppercase tracking-wider text-muted-faint"
+            datetime={item.date.toISOString()}
+          >
+            {item.date.toLocaleDateString('zh-CN', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            })}
+          </time>
+          <h3 class="mt-1 text-sm font-semibold text-theme-secondary sm:text-base">{item.title}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">{item.summary}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>

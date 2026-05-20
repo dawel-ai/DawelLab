@@ -1,0 +1,29 @@
+---
+title: AI Infra 与模型训练 / 推理基础设施观察
+date: 2026-05-10
+summary: 推理网关、训练与推理混部、评测与合成数据——大模型 infra 层的胜负手在可迁移性与 SLA。
+tags:
+  - AI Infra Startups
+  - Quant Platforms
+status: published
+lang: zh
+featured: false
+draft: false
+visibility: public
+reviewStatus: reviewed
+humanReviewed: true
+aiGenerated: false
+industryTrack: llm
+---
+
+## 推理与网关
+
+多模型路由、缓存、流式协议适配、租户隔离——这是典型的「卖铲子」生意，壁垒来自**延迟分布**与**稳定性 SLA**，而不是谁接的模型多。
+
+## 评测与数据
+
+模型迭代越快，离线评测集越容易过期。合成数据与场景生成工具如果能和 CI 绑定，会比「一次性 benchmark 服务」更粘。
+
+## 资源调度
+
+训练与推理混部、碎片 GPU 聚合、跨区副本——云厂商会做一层，但仍会留出「垂直场景优化」窗口，尤其在量化回测 / 仿真这类高吞吐场景。

@@ -1,0 +1,30 @@
+---
+title: 大模型能力边界与迭代路径
+date: 2026-05-12
+summary: 从上下文窗口、工具调用到多模态——模型迭代的主线仍是能力边界扩展与成本曲线的博弈。
+tags:
+  - LLM
+  - AI Infra
+  - Engineering Practice
+status: published
+lang: zh
+featured: false
+draft: false
+visibility: public
+reviewStatus: reviewed
+humanReviewed: true
+aiGenerated: false
+industryTrack: llm
+---
+
+## 能力边界
+
+当前大模型的「边界」集中在：长上下文下的信息保真、复杂推理链的稳定性、工具调用的可预测性，以及多模态输入下的延迟与成本。产品化往往先压缩边界（路由到小模型、摘要、结构化输出），再逐步放开。
+
+## 迭代路径
+
+开源权重、闭源 API、端侧小模型三条线并行。工程侧更关心的是：**同一任务在不同模型间的可替换性**、评测集是否跟得上版本、以及推理栈能否无感切换后端。
+
+## 对 builder 的启发
+
+做 Agent 或量化系统时，不要把「最强模型」当作架构中心；把**可观测的 capability contract**（能做什么、失败时长什么样）写进设计文档，比追榜单更可持续。

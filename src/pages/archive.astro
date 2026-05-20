@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import TagBadge from '../components/TagBadge.astro';
+import { collectionEntryPublicPublished } from '../lib/contentFilters';
+
+const [notes, industry] = await Promise.all([
+  getCollection('notes', collectionEntryPublicPublished),
+  getCollection('industry', collectionEntryPublicPublished),
+]);
+
+type Row = {
+  id: string;
+  collection: 'notes' | 'industry';
+  title: string;
+  date: Date;
+  tags: string[];
+};
+
+const rows: Row[] = [
+  ...notes.map((e) => ({
+    id: e.id,
+    collection: 'notes' as const,
+    title: e.data.title,
+    date: e.data.date,
+    tags: e.data.tags ?? [],
+  })),
+  ...industry.map((e) => ({
+    id: e.id,
+    collection: 'industry' as const,
+    title: e.data.title,
+    date: e.data.date,
+    tags: e.data.tags ?? [],
+  })),
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const byYear = new Map<number, Row[]>();
+for (const r of rows) {
+  const y = r.date.getFullYear();
+  if (!byYear.has(y)) byYear.set(y, []);
+  byYear.get(y)!.push(r);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Archive — DawelLab"
+  description="按年份归档的 Notes 与 Industry 文章。"
+  canonical="/archive"
+>
+  <div class="space-y-12">
+    <SectionHeader
+      title="归档"
+      titleKey="pages.archive.title"
+      titleId="archive-heading"
+      variant="page"
+      description="仅包含 notes 与 industry 已发布内容；年份内按日期倒序。"
+      descriptionKey="pages.archive.description"
+    />
+
+    <div class="space-y-14" aria-labelledby="archive-heading">
+      {
+        years.map((year) => (
+          <section class="space-y-4">
+            <h2 class="text-lg font-semibold tracking-tight text-theme-secondary">{year}</h2>
+            <ul class="divide-y divide-[var(--border-subtle)] rounded-2xl border border-theme-subtle bg-surface">
+              {(byYear.get(year) ?? []).map((r) => (
+                <li class="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
+                  <div class="min-w-0">
+                    <a
+                      href={r.collection === 'notes' ? `/notes/${r.id}` : `/industry/${r.id}`}
+                      class="font-medium text-theme-secondary transition-colors hover:text-[var(--accent)]"
+                    >
+                      {r.title}
+                    </a>
+                    <div class="mt-1 flex flex-wrap gap-2 text-xs text-muted">
+                      <span class="tag-badge px-1.5 py-0.5 uppercase tracking-wide">
+                        {r.collection === 'notes' ? 'Note' : 'Industry'}
+                      </span>
+                      <time datetime={r.date.toISOString()}>
+                        {r.date.toLocaleDateString('zh-CN', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </time>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 sm:justify-end">
+                    {r.tags.map((t) => (
+                      <TagBadge tag={t} />
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

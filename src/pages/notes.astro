@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { collectionEntryPublicPublished } from '../lib/contentFilters';
+
+const entries = await getCollection('notes', collectionEntryPublicPublished);
+entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="Notes — DawelLab" description="技术笔记与实验记录。" canonical="/notes">
+  <div class="space-y-8">
+    <SectionHeader
+      title="技术笔记"
+      titleKey="pages.notes.title"
+      titleId="notes-page-heading"
+      variant="page"
+      description="从 Content Collections 读取已发布条目；草稿与未发布状态不会出现在此列表。"
+      descriptionKey="pages.notes.description"
+    />
+
+    <ul class="grid gap-4 md:grid-cols-2" aria-labelledby="notes-page-heading">
+      {
+        entries.map((entry) => (
+          <li>
+            <ArticleCard
+              href={`/notes/${entry.id}`}
+              title={entry.data.title}
+              summary={entry.data.summary}
+              date={entry.data.date}
+              tags={entry.data.tags}
+              featured={entry.data.featured}
+              type="Note"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

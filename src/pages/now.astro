@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UpdateTimeline from '../components/UpdateTimeline.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { collectionEntryPublicPublished } from '../lib/contentFilters';
+
+const entries = await getCollection('updates', collectionEntryPublicPublished);
+entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const timelineItems = entries.map((e) => ({
+  title: e.data.title,
+  summary: e.data.summary,
+  date: e.data.date,
+}));
+---
+
+<BaseLayout title="Now — DawelLab" description="个人动态与当前聚焦。" canonical="/now">
+  <div class="space-y-8">
+    <SectionHeader
+      title="近况"
+      titleKey="pages.now.title"
+      titleId="now-page-heading"
+      variant="page"
+      description="短动态来自 updates 集合，按时间倒序；不设单独详情页。"
+      descriptionKey="pages.now.description"
+    />
+
+    <div aria-labelledby="now-page-heading">
+      <UpdateTimeline items={timelineItems} />
+    </div>
+  </div>
+</BaseLayout>

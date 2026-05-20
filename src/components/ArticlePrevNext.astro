@@ -1,0 +1,57 @@
+---
+interface NavItem {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  prev?: NavItem | null;
+  next?: NavItem | null;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav
+      class="grid gap-4 border-t border-theme pt-8 sm:grid-cols-2"
+      aria-label="Article pagination"
+    >
+      <div class="min-w-0">
+        {prev ? (
+          <>
+            <p class="text-xs font-medium uppercase tracking-wider text-muted-faint" data-i18n="article.prev">
+              上一篇
+            </p>
+            <a
+              href={prev.href}
+              class="mt-1 block truncate text-sm font-medium text-theme-secondary transition-colors hover:text-[var(--accent)]"
+            >
+              ← {prev.title}
+            </a>
+          </>
+        ) : (
+          <span class="sr-only"> </span>
+        )}
+      </div>
+      <div class="min-w-0 sm:text-right">
+        {next ? (
+          <>
+            <p class="text-xs font-medium uppercase tracking-wider text-muted-faint" data-i18n="article.next">
+              下一篇
+            </p>
+            <a
+              href={next.href}
+              class="mt-1 block truncate text-sm font-medium text-theme-secondary transition-colors hover:text-[var(--accent)]"
+            >
+              {next.title} →
+            </a>
+          </>
+        ) : (
+          <span class="sr-only"> </span>
+        )}
+      </div>
+    </nav>
+  )
+}

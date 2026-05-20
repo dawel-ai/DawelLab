@@ -1,0 +1,30 @@
+---
+title: Agent Infra 与框架演进观察
+date: 2026-05-08
+summary: 记忆、工具网关、工作流编排与评测——Agent 基础设施正在从 demo 脚本走向可运维服务。
+tags:
+  - Agent Infra
+  - AI Infra
+  - Engineering Practice
+status: published
+lang: zh
+featured: false
+draft: false
+visibility: public
+reviewStatus: reviewed
+humanReviewed: true
+aiGenerated: false
+industryTrack: agent
+---
+
+## 框架收敛方向
+
+主流 Agent 框架不再只包装 LLM 调用，而是统一提供：**工具注册与权限**、**会话/轨迹存储**、**步骤级重试**、**人机协同检查点**。差异逐渐落在 DSL 表达力与可观测性集成深度。
+
+## Infra 层机会
+
+记忆分层（短期窗口 vs 长期向量库）、工具沙箱、策略引擎、离线评测与回归——这些组件的复用度高于单个 prompt 模板。企业采购也更愿意为标准化的「轨迹 + 审计」买单。
+
+## 正在解决的问题
+
+Agent 产品当前聚焦：跨系统任务自动化、长任务的状态恢复、成本可控的多轮工具链，以及失败时的可解释回滚。框架演进的速度快于最佳实践沉淀，工程团队需要建立自己的 reference architecture。

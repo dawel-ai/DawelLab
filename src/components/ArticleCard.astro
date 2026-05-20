@@ -1,0 +1,96 @@
+---
+import TagBadge from './TagBadge.astro';
+import { getIndustryTrackLabel, type IndustryTrack } from '../lib/industryTrack';
+
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  date: Date;
+  tags: string[];
+  featured?: boolean;
+  /** 小标签，如 Note / Industry */
+  type?: string;
+  /** 板块角标：llm / agent（自动适配中英文） */
+  track?: IndustryTrack;
+  /** 紧凑布局（列表密一点时用） */
+  compact?: boolean;
+}
+
+const { href, title, summary, date, tags, featured = false, type, track, compact = false } =
+  Astro.props;
+const trackBadgeZh = track ? getIndustryTrackLabel(track, 'zh') : '';
+const trackBadgeEn = track ? getIndustryTrackLabel(track, 'en') : '';
+
+const dateLabel = date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<article class:list={['surface-card group flex h-full flex-col', compact ? 'p-4' : 'p-5 sm:p-6']}>
+  <div
+    class="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted"
+  >
+    {type && <span>{type}</span>}
+    {
+      track && (
+        <>
+          {type && <span class="text-muted-faint" aria-hidden="true">·</span>}
+          <span
+            class="rounded-full border border-theme-subtle bg-surface-elevated px-2 py-0.5 font-medium normal-case tracking-normal text-theme-secondary"
+            data-track-badge
+            data-track-zh={trackBadgeZh}
+            data-track-en={trackBadgeEn}
+          >
+            {trackBadgeZh}
+          </span>
+        </>
+      )
+    }
+    {(type || track) && <span class="text-muted-faint" aria-hidden="true">·</span>}
+    <time datetime={date.toISOString()}>{dateLabel}</time>
+    {
+      featured && (
+        <>
+          <span class="text-muted-faint" aria-hidden="true">
+            ·
+          </span>
+          <span
+            class="rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-medium normal-case tracking-normal text-amber-700 dark:text-amber-200/90"
+          >
+            Featured
+          </span>
+        </>
+      )
+    }
+  </div>
+
+  <h2
+    class:list={['font-semibold tracking-tight text-theme-secondary', compact ? 'mt-2 text-base' : 'mt-3 text-lg']}
+  >
+    <a href={href} class="transition-colors hover:text-theme">
+      {title}
+    </a>
+  </h2>
+
+  <p
+    class:list={[
+      'line-clamp-3 flex-1 leading-relaxed text-muted',
+      compact ? 'mt-2 text-xs' : 'mt-2 text-sm',
+    ]}
+  >
+    {summary}
+  </p>
+
+  {
+    tags?.length > 0 && (
+      <div class:list={['flex flex-wrap gap-1.5', compact ? 'mt-3' : 'mt-4']}>
+        {tags.map((t) => (
+          <TagBadge tag={t} />
+        ))}
+      </div>
+    )
+  }
+</article>

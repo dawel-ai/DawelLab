@@ -1,0 +1,156 @@
+---
+import Container from './Container.astro';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const mainLinks = [
+  { href: '/', key: 'nav.home' },
+  { href: '/notes', key: 'nav.notes' },
+  { href: '/projects', key: 'nav.projects' },
+  { href: '/now', key: 'nav.now' },
+  { href: '/about', key: 'nav.about' },
+] as const;
+
+const moreLinks = [
+  { href: '/industry', key: 'nav.industry' },
+  { href: '/tags', key: 'nav.tags' },
+  { href: '/archive', key: 'nav.archive' },
+  { href: '/search', key: 'nav.search' },
+] as const;
+
+const moreHrefs = moreLinks.map((l) => l.href);
+
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const moreActive = moreHrefs.some((href) => isActive(href));
+---
+
+<header class="site-header">
+  <Container class="py-3 sm:py-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <a
+        href="/"
+        class="group inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-theme"
+      >
+        <span
+          class="rounded-md border border-theme-subtle bg-surface px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted transition-colors group-hover:border-theme group-hover:text-theme-secondary"
+        >
+          Lab
+        </span>
+        <span class="transition-colors group-hover:text-theme">DawelLab</span>
+      </a>
+
+      <div class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-2 gap-y-2 sm:gap-3">
+        <nav
+          aria-label="Primary"
+          class="flex max-w-full flex-wrap items-center justify-end gap-0.5"
+        >
+          {
+            mainLinks.map(({ href, key }) => (
+              <a
+                href={href}
+                data-i18n={key}
+                class:list={['nav-pill', isActive(href) && 'nav-pill-active']}
+                aria-current={isActive(href) ? 'page' : undefined}
+              >
+                {key === 'nav.home' ? '首页' : key === 'nav.notes' ? '技术笔记' : key === 'nav.projects' ? '项目' : key === 'nav.now' ? '近况' : '关于'}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div
+          class="flex shrink-0 items-center gap-1.5 sm:gap-2"
+          data-header-controls
+        >
+          <div class="relative" data-more-menu>
+            <button
+              type="button"
+              class:list={['nav-pill flex items-center gap-1', moreActive && 'nav-pill-active']}
+              data-more-toggle
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="more-dropdown-panel"
+            >
+              <span class="hidden sm:inline" data-i18n="nav.more">更多</span>
+              <span class="sm:hidden" aria-hidden="true">…</span>
+              <span class="sr-only sm:hidden" data-i18n="nav.more">更多</span>
+            </button>
+            <div
+              id="more-dropdown-panel"
+              class="more-dropdown"
+              data-more-panel
+              hidden
+              role="menu"
+            >
+              {
+                moreLinks.map(({ href, key }) => (
+                  <a
+                    href={href}
+                    role="menuitem"
+                    data-i18n={key}
+                    class:list={[isActive(href) && 'nav-pill-active']}
+                    aria-current={isActive(href) ? 'page' : undefined}
+                  >
+                    {key === 'nav.industry'
+                      ? '行业观察'
+                      : key === 'nav.tags'
+                        ? '标签'
+                        : key === 'nav.archive'
+                          ? '归档'
+                          : '搜索'}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Theme" data-theme-toggle>
+            <button
+              type="button"
+              class="control-pill control-active"
+              data-theme-value="light"
+              data-i18n="theme.light"
+              aria-pressed="true"
+            >
+              浅色
+            </button>
+            <button
+              type="button"
+              class="control-pill"
+              data-theme-value="dark"
+              data-i18n="theme.dark"
+              aria-pressed="false"
+            >
+              深色
+            </button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Language" data-lang-toggle>
+            <button
+              type="button"
+              class="control-pill control-active"
+              data-lang-value="zh"
+              data-i18n="language.zh"
+              aria-pressed="true"
+            >
+              中文
+            </button>
+            <button
+              type="button"
+              class="control-pill"
+              data-lang-value="en"
+              data-i18n="language.en"
+              aria-pressed="false"
+            >
+              English
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</header>

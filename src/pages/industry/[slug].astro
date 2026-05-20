@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ArticlePrevNext from '../../components/ArticlePrevNext.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import { estimateReadingMinutes } from '../../lib/readingTime';
+import { collectionEntryPublicPublished } from '../../lib/contentFilters';
+import { getIndustryTrackLabel } from '../../lib/industryTrack';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('industry', collectionEntryPublicPublished);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'industry'> };
+const { Content } = await render(entry);
+const { title, summary, date, tags, updatedAt, lang, industryTrack } = entry.data;
+const collectionLabel = `Industry · ${getIndustryTrackLabel(industryTrack, lang)}`;
+
+const bodyText = entry.body ?? '';
+const readingMinutes = estimateReadingMinutes(bodyText, lang);
+
+const published = await getCollection('industry', collectionEntryPublicPublished);
+const sorted = [...published].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const idx = sorted.findIndex((e) => e.id === entry.id);
+const prevEntry = idx > 0 ? sorted[idx - 1] : null;
+const nextEntry = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null;
+
+const curTags = new Set(tags ?? []);
+const related = sorted
+  .filter((e) => e.id !== entry.id)
+  .map((e) => ({
+    e,
+    score: (e.data.tags ?? []).filter((t) => curTags.has(t)).length,
+  }))
+  .filter((x) => x.score > 0)
+  .sort(
+    (a, b) =>
+      b.score - a.score || b.e.data.date.getTime() - a.e.data.date.getTime(),
+  )
+  .slice(0, 3)
+  .map((x) => ({
+    title: x.e.data.title,
+    href: `/industry/${x.e.id}`,
+    summary: x.e.data.summary,
+    date: x.e.data.date,
+    tags: x.e.data.tags,
+  }));
+---
+
+<BaseLayout
+  title={`${title} — DawelLab`}
+  description={summary}
+  canonical={`/industry/${entry.id}`}
+  ogType="article"
+  mainContainerClass="py-8 sm:py-10 lg:py-11"
+>
+  <ArticleLayout
+    collectionLabel={collectionLabel}
+    title={title}
+    summary={summary}
+    date={date}
+    updatedAt={updatedAt}
+    tags={tags ?? []}
+    readingMinutes={readingMinutes}
+    lang={lang}
+  >
+    <Content />
+    <ArticlePrevNext
+      slot="footer"
+      prev={prevEntry ? { title: prevEntry.data.title, href: `/industry/${prevEntry.id}` } : null}
+      next={nextEntry ? { title: nextEntry.data.title, href: `/industry/${nextEntry.id}` } : null}
+    />
+    <RelatedArticles slot="footer" items={related} />
+  </ArticleLayout>
+</BaseLayout>

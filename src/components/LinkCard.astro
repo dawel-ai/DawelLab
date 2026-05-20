@@ -1,0 +1,39 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  descriptionKey?: string;
+  external?: boolean;
+}
+
+const { href, title, description, descriptionKey, external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class="surface-card group flex flex-col gap-1 p-4 sm:p-5"
+>
+  <span class="text-sm font-medium text-theme-secondary transition-colors group-hover:text-theme">
+    {title}
+    {
+      external && (
+        <span
+          class="ml-1 text-muted-faint transition-colors group-hover:text-muted"
+          aria-hidden="true"
+        >
+          ↗
+        </span>
+      )
+    }
+  </span>
+  {
+    description && (
+      <span class="text-xs leading-relaxed text-muted" data-i18n={descriptionKey}>
+        {description}
+      </span>
+    )
+  }
+</a>

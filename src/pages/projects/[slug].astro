@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { estimateReadingMinutes } from '../../lib/readingTime';
+import { collectionEntryPublicPublished } from '../../lib/contentFilters';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', collectionEntryPublicPublished);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'projects'> };
+const { Content } = await render(entry);
+const {
+  title,
+  summary,
+  date,
+  tags,
+  updatedAt,
+  lang,
+  projectStatus,
+  techStack,
+  repoUrl,
+  websiteUrl,
+  startedAt,
+  relatedTags,
+} = entry.data;
+
+const bodyText = entry.body ?? '';
+const readingMinutes = estimateReadingMinutes(bodyText, lang);
+---
+
+<BaseLayout
+  title={`${title} — DawelLab`}
+  description={summary}
+  canonical={`/projects/${entry.id}`}
+  ogType="article"
+  mainContainerClass="py-8 sm:py-10 lg:py-11"
+>
+  <ArticleLayout
+    collectionLabel="Project"
+    title={title}
+    summary={summary}
+    date={date}
+    updatedAt={updatedAt}
+    tags={tags ?? []}
+    readingMinutes={readingMinutes}
+    lang={lang}
+    projectStatus={projectStatus}
+    techStack={techStack}
+    repoUrl={repoUrl}
+    websiteUrl={websiteUrl}
+    startedAt={startedAt}
+    relatedTags={relatedTags}
+  >
+    <Content />
+  </ArticleLayout>
+</BaseLayout>

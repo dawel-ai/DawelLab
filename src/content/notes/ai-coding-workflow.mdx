@@ -1,0 +1,32 @@
+---
+title: Cursor / Claude Code / Codex 改变了什么
+date: 2026-05-12
+summary: 工具链把「写代码」拆成「定义上下文 + 审查 diff」；工程纪律反而更重要。
+tags:
+  - Cursor
+  - Claude Code
+  - Codex
+  - LLM Ops
+status: published
+lang: zh
+featured: true
+draft: false
+visibility: public
+reviewStatus: reviewed
+humanReviewed: true
+aiGenerated: false
+---
+
+## 编辑器的边界在移动
+
+当模型能跨文件检索、生成补丁、运行终端命令时，IDE 不再只是文本容器，而是**上下文打包器**：哪些文件进窗口、哪些规则写进 `AGENTS.md`、哪些检查在保存时强制执行，直接决定输出质量。
+
+## 三个可观察的变化
+
+1. **小步提交**：大 diff 难以审查；更健康的节奏是任务切片 + 频繁合并。
+2. **测试前置**：没有快速反馈 loop，模型会高效地制造「看起来对」的债务。
+3. **显式约束**：类型系统、lint、架构测试（arch unit tests）把「不可违背的规则」从人脑挪到机器可执行层。
+
+## 对团队流程的含义
+
+Code review 从「找 typo」更多转向「验证意图与边界条件」。TL 的价值在于**定义上下文模板与验收标准**，而不是逐行手写实现。

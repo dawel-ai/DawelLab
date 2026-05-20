@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import HeroSection from '../components/HeroSection.astro';
+import FocusCard from '../components/FocusCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import UpdateTimeline from '../components/UpdateTimeline.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { collectionEntryPublicPublished } from '../lib/contentFilters';
+
+const sortByDate = <T extends { data: { date: Date } }>(arr: T[]) =>
+  [...arr].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const updates = sortByDate(
+  await getCollection('updates', collectionEntryPublicPublished),
+).slice(0, 5);
+
+const featuredCandidates = sortByDate(
+  await getCollection(
+    'notes',
+    (e) => collectionEntryPublicPublished(e) && e.data.featured,
+  ),
+);
+const usedFeaturedList = featuredCandidates.length > 0;
+const featuredNotes = usedFeaturedList
+  ? featuredCandidates.slice(0, 6)
+  : sortByDate(await getCollection('notes', collectionEntryPublicPublished)).slice(0, 3);
+
+const industrySignals = sortByDate(
+  await getCollection('industry', collectionEntryPublicPublished),
+).slice(0, 3);
+
+const allProjects = await getCollection('projects', collectionEntryPublicPublished);
+const projectOrder = ['atlascore', 'opspilot', 'dawellab'] as const;
+const projectMap = projectOrder
+  .map((id) => allProjects.find((p) => p.id === id))
+  .filter((p): p is (typeof allProjects)[number] => Boolean(p));
+
+const timelineItems = updates.map((e) => ({
+  title: e.data.title,
+  summary: e.data.summary,
+  date: e.data.date,
+}));
+
+const focusAreas = [
+  {
+    title: 'AtlasCore',
+    description:
+      'Research-to-live quant system across strategy, signal, portfolio, and execution workflows.',
+  },
+  {
+    title: 'OpsPilot',
+    description: 'AI-assisted project operation and coding-agent workflow orchestration.',
+  },
+  {
+    title: 'Agent Infra',
+    description: 'Memory, tools, workflow, evaluation, and deployment patterns for practical agents.',
+  },
+  {
+    title: 'Quant Research Systems',
+    description:
+      'From data pipeline and factor research to manifest release and execution safety.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="DawelLab — Personal technology lab"
+  description="Personal lab for AI infra, agents, quant systems, and technology observations. 个人技术实验室与公开知识库。"
+  canonical="/"
+>
+  <div class="space-y-16 sm:space-y-20 lg:space-y-24">
+    <HeroSection />
+
+    <section aria-labelledby="focus-heading">
+      <SectionHeader
+        title="当前关注"
+        titleKey="home.currentFocus"
+        titleId="focus-heading"
+        description="Personal Build Log 的主轴：把研究、工程与运行串成可复用系统。"
+        descriptionKey="home.currentFocusDesc"
+      />
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          focusAreas.map((f) => (
+            <li>
+              <FocusCard title={f.title} description={f.description} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="updates-heading">
+      <SectionHeader
+        title="最新动态"
+        titleKey="home.latestUpdates"
+        titleId="updates-heading"
+        description="短动态与构建日志，来自 updates 集合。"
+        descriptionKey="home.latestUpdatesDesc"
+        action={{ label: '打开近况', href: '/now' }}
+        actionKey="home.openNow"
+      />
+      <div>
+        {
+          timelineItems.length > 0 ? (
+            <UpdateTimeline items={timelineItems} dense />
+          ) : (
+            <p class="text-sm text-muted" data-i18n="home.noUpdates">
+              暂无已发布动态。
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="notes-heading">
+      <SectionHeader
+        title="精选笔记"
+        titleKey="home.featuredNotes"
+        titleId="notes-heading"
+        description={
+          usedFeaturedList
+            ? '精选技术笔记；其余完整列表见 Notes。'
+            : '当前无精选条目，展示最近发布的笔记。'
+        }
+        descriptionKey={
+          usedFeaturedList ? 'home.featuredNotesDescFeatured' : 'home.featuredNotesDescFallback'
+        }
+        action={{ label: '全部笔记', href: '/notes' }}
+        actionKey="home.allNotes"
+      />
+      <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          featuredNotes.map((entry) => (
+            <li>
+              <ArticleCard
+                href={`/notes/${entry.id}`}
+                title={entry.data.title}
+                summary={entry.data.summary}
+                date={entry.data.date}
+                tags={entry.data.tags}
+                featured={entry.data.featured}
+                type="Note"
+                compact
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="industry-heading">
+      <SectionHeader
+        title="行业信号"
+        titleKey="home.industrySignals"
+        titleId="industry-heading"
+        description="行业结构、产品与基础设施的长期观察。"
+        descriptionKey="home.industrySignalsDesc"
+        action={{ label: '全部观察', href: '/industry' }}
+        actionKey="home.allSignals"
+      />
+      <ul class="grid gap-4 md:grid-cols-3">
+        {
+          industrySignals.map((entry) => (
+            <li>
+              <ArticleCard
+                href={`/industry/${entry.id}`}
+                title={entry.data.title}
+                summary={entry.data.summary}
+                date={entry.data.date}
+                tags={entry.data.tags}
+                type="Industry"
+                track={entry.data.industryTrack}
+                compact
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <SectionHeader
+        title="项目地图"
+        titleKey="home.projectMap"
+        titleId="projects-heading"
+        description="长期项目与实验场：AtlasCore、OpsPilot 与本站点 DawelLab。"
+        descriptionKey="home.projectMapDesc"
+        action={{ label: '项目索引', href: '/projects' }}
+        actionKey="home.projectIndex"
+      />
+      <ul class="grid gap-4 md:grid-cols-3">
+        {
+          projectMap.map((entry) => (
+            <li class="h-full">
+              <ProjectCard
+                href={`/projects/${entry.id}`}
+                title={entry.data.title}
+                summary={entry.data.summary}
+                projectStatus={entry.data.projectStatus}
+                techStack={entry.data.techStack}
+                tags={entry.data.tags}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <SectionHeader
+        title="联系方式"
+        titleKey="home.contact"
+        titleId="contact-heading"
+        description="仓库、订阅与关于页入口（占位链接可按需替换）。"
+        descriptionKey="home.contactDesc"
+      />
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <LinkCard
+          href="#"
+          title="GitHub"
+          description="代码与实验仓库"
+          descriptionKey="home.githubDesc"
+        />
+        <LinkCard
+          href="mailto:hello@example.com"
+          title="Email"
+          description="联系与协作"
+          descriptionKey="home.emailDesc"
+        />
+        <LinkCard href="/rss.xml" title="RSS" description="订阅更新" descriptionKey="home.rssDesc" />
+        <LinkCard
+          href="/about"
+          title="About"
+          description="站点与作者说明"
+          descriptionKey="home.aboutDesc"
+        />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

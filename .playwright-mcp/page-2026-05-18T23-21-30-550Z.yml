@@ -1,0 +1,333 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Lab DawelLab" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: Lab
+        - generic [ref=e8]: DawelLab
+      - generic [ref=e9]:
+        - navigation "Primary" [ref=e10]:
+          - link "首页" [ref=e11] [cursor=pointer]:
+            - /url: /
+          - link "技术笔记" [ref=e12] [cursor=pointer]:
+            - /url: /notes
+          - link "项目" [ref=e13] [cursor=pointer]:
+            - /url: /projects
+          - link "近况" [ref=e14] [cursor=pointer]:
+            - /url: /now
+          - link "关于" [ref=e15] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e16]:
+          - button "更多" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 更多
+          - group "Theme" [ref=e20]:
+            - button "浅色" [pressed] [ref=e21] [cursor=pointer]
+            - button "深色" [ref=e22] [cursor=pointer]
+          - group "Language" [ref=e23]:
+            - button "中文" [pressed] [ref=e24] [cursor=pointer]
+            - button "English" [ref=e25] [cursor=pointer]
+  - main [ref=e26]:
+    - generic [ref=e28]:
+      - generic [ref=e31]:
+        - paragraph [ref=e32]: DawelLab
+        - generic [ref=e33]:
+          - heading "面向 AI 基础设施、智能体、量化系统与技术观察的个人实验室。" [level=1] [ref=e34]
+          - paragraph [ref=e35]: 记录我的技术构建、行业观察、项目日志和思考轨迹。公开知识库与个人研发控制台，而非传统博客排版。
+        - generic [ref=e36]:
+          - generic [ref=e37]: AI Infra
+          - generic [ref=e38]: Agent Workflow
+          - generic [ref=e39]: Quant System Builder
+          - generic [ref=e40]: Engineering Practice
+        - generic [ref=e41]:
+          - link "阅读笔记" [ref=e42] [cursor=pointer]:
+            - /url: /notes
+          - link "查看项目" [ref=e43] [cursor=pointer]:
+            - /url: /projects
+      - region "当前关注" [ref=e44]:
+        - generic [ref=e46]:
+          - heading "当前关注" [level=2] [ref=e47]
+          - paragraph [ref=e48]: Personal Build Log 的主轴：把研究、工程与运行串成可复用系统。
+        - list [ref=e49]:
+          - listitem [ref=e50]:
+            - generic [ref=e51]:
+              - heading "AtlasCore" [level=3] [ref=e52]
+              - paragraph [ref=e53]: Research-to-live quant system across strategy, signal, portfolio, and execution workflows.
+          - listitem [ref=e54]:
+            - generic [ref=e55]:
+              - heading "OpsPilot" [level=3] [ref=e56]
+              - paragraph [ref=e57]: AI-assisted project operation and coding-agent workflow orchestration.
+          - listitem [ref=e58]:
+            - generic [ref=e59]:
+              - heading "Agent Infra" [level=3] [ref=e60]
+              - paragraph [ref=e61]: Memory, tools, workflow, evaluation, and deployment patterns for practical agents.
+          - listitem [ref=e62]:
+            - generic [ref=e63]:
+              - heading "Quant Research Systems" [level=3] [ref=e64]
+              - paragraph [ref=e65]: From data pipeline and factor research to manifest release and execution safety.
+      - region "最新动态" [ref=e66]:
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - heading "最新动态" [level=2] [ref=e69]
+            - paragraph [ref=e70]: 短动态与构建日志，来自 updates 集合。
+          - link "打开近况" [ref=e71] [cursor=pointer]:
+            - /url: /now
+        - generic [ref=e73]:
+          - generic [ref=e78]:
+            - time [ref=e79]: 2026年5月14日
+            - heading "DawelLab 项目启动" [level=3] [ref=e80]
+            - paragraph [ref=e81]: 站点骨架与内容集合上线，把写作流从「散文件」收敛到可版本控制的 MDX。
+          - generic [ref=e86]:
+            - time [ref=e87]: 2026年5月11日
+            - heading "最近继续推进 AtlasCore" [level=3] [ref=e88]
+            - paragraph [ref=e89]: 聚焦核心抽象与回归用例，避免在「集成胶水」上提前堆复杂度。
+          - generic [ref=e93]:
+            - time [ref=e94]: 2026年5月9日
+            - heading "OpsPilot 的长期价值" [level=3] [ref=e95]
+            - paragraph [ref=e96]: 运维自动化的复利来自可观测输入 + 可控动作空间，而不是「再多一个聊天机器人」。
+      - region "精选笔记" [ref=e97]:
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - heading "精选笔记" [level=2] [ref=e100]
+            - paragraph [ref=e101]: 精选技术笔记；其余完整列表见 Notes。
+          - link "全部笔记" [ref=e102] [cursor=pointer]:
+            - /url: /notes
+        - list [ref=e103]:
+          - listitem [ref=e104]:
+            - article [ref=e105]:
+              - generic [ref=e106]:
+                - generic [ref=e107]: Note
+                - generic [ref=e108]: ·
+                - time [ref=e109]: 2026年5月18日
+                - generic [ref=e110]: ·
+                - generic [ref=e111]: Featured
+              - heading "从大模型到 Agent：AI 从回答问题走向完成目标" [level=2] [ref=e112]:
+                - link "从大模型到 Agent：AI 从回答问题走向完成目标" [ref=e113] [cursor=pointer]:
+                  - /url: /notes/agent-llm-capability-boundaries
+              - paragraph [ref=e114]: 大模型解决认知生成问题，Agent 解决目标闭环问题。本文讨论大模型与 Agent 的能力边界、Agent+模型范式的演化，以及这条路线与 AGI、世界模型之间的关系。
+              - generic [ref=e115]:
+                - link "LLM" [ref=e116] [cursor=pointer]:
+                  - /url: /tags/LLM
+                - link "Agent" [ref=e117] [cursor=pointer]:
+                  - /url: /tags/Agent
+                - link "AGI" [ref=e118] [cursor=pointer]:
+                  - /url: /tags/AGI
+                - link "World Model" [ref=e119] [cursor=pointer]:
+                  - /url: /tags/World%20Model
+                - link "AI Infra" [ref=e120] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+          - listitem [ref=e121]:
+            - article [ref=e122]:
+              - generic [ref=e123]:
+                - generic [ref=e124]: Note
+                - generic [ref=e125]: ·
+                - time [ref=e126]: 2026年5月12日
+                - generic [ref=e127]: ·
+                - generic [ref=e128]: Featured
+              - heading "Cursor / Claude Code / Codex 改变了什么" [level=2] [ref=e129]:
+                - link "Cursor / Claude Code / Codex 改变了什么" [ref=e130] [cursor=pointer]:
+                  - /url: /notes/ai-coding-workflow
+              - paragraph [ref=e131]: 工具链把「写代码」拆成「定义上下文 + 审查 diff」；工程纪律反而更重要。
+              - generic [ref=e132]:
+                - link "Cursor" [ref=e133] [cursor=pointer]:
+                  - /url: /tags/Cursor
+                - link "Claude Code" [ref=e134] [cursor=pointer]:
+                  - /url: /tags/Claude%20Code
+                - link "Codex" [ref=e135] [cursor=pointer]:
+                  - /url: /tags/Codex
+                - link "LLM Ops" [ref=e136] [cursor=pointer]:
+                  - /url: /tags/LLM%20Ops
+          - listitem [ref=e137]:
+            - article [ref=e138]:
+              - generic [ref=e139]:
+                - generic [ref=e140]: Note
+                - generic [ref=e141]: ·
+                - time [ref=e142]: 2026年5月1日
+                - generic [ref=e143]: ·
+                - generic [ref=e144]: Featured
+              - heading "Agent Infra 是什么" [level=2] [ref=e145]:
+                - link "Agent Infra 是什么" [ref=e146] [cursor=pointer]:
+                  - /url: /notes/agent-infra-intro
+              - paragraph [ref=e147]: 把 Agent 当成可部署、可观测、可回滚的服务，而不是一次性的 prompt 脚本。
+              - generic [ref=e148]:
+                - link "Agent Infra" [ref=e149] [cursor=pointer]:
+                  - /url: /tags/Agent%20Infra
+                - link "AI Infra" [ref=e150] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+                - link "Engineering Practice" [ref=e151] [cursor=pointer]:
+                  - /url: /tags/Engineering%20Practice
+      - region "行业信号" [ref=e152]:
+        - generic [ref=e153]:
+          - generic [ref=e154]:
+            - heading "行业信号" [level=2] [ref=e155]
+            - paragraph [ref=e156]: 行业结构、产品与基础设施的长期观察。
+          - link "全部观察" [ref=e157] [cursor=pointer]:
+            - /url: /industry
+        - list [ref=e158]:
+          - listitem [ref=e159]:
+            - article [ref=e160]:
+              - generic [ref=e161]:
+                - generic [ref=e162]: Industry
+                - generic [ref=e163]: ·
+                - generic [ref=e164]: 大模型
+                - generic [ref=e165]: ·
+                - time [ref=e166]: 2026年5月12日
+              - heading "大模型能力边界与迭代路径" [level=2] [ref=e167]:
+                - link "大模型能力边界与迭代路径" [ref=e168] [cursor=pointer]:
+                  - /url: /industry/llm-capability-boundaries
+              - paragraph [ref=e169]: 从上下文窗口、工具调用到多模态——模型迭代的主线仍是能力边界扩展与成本曲线的博弈。
+              - generic [ref=e170]:
+                - link "LLM" [ref=e171] [cursor=pointer]:
+                  - /url: /tags/LLM
+                - link "AI Infra" [ref=e172] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+                - link "Engineering Practice" [ref=e173] [cursor=pointer]:
+                  - /url: /tags/Engineering%20Practice
+          - listitem [ref=e174]:
+            - article [ref=e175]:
+              - generic [ref=e176]:
+                - generic [ref=e177]: Industry
+                - generic [ref=e178]: ·
+                - generic [ref=e179]: 大模型
+                - generic [ref=e180]: ·
+                - time [ref=e181]: 2026年5月10日
+              - heading "AI Infra 与模型训练 / 推理基础设施观察" [level=2] [ref=e182]:
+                - link "AI Infra 与模型训练 / 推理基础设施观察" [ref=e183] [cursor=pointer]:
+                  - /url: /industry/ai-infra-startups-observation
+              - paragraph [ref=e184]: 推理网关、训练与推理混部、评测与合成数据——大模型 infra 层的胜负手在可迁移性与 SLA。
+              - generic [ref=e185]:
+                - link "AI Infra Startups" [ref=e186] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra%20Startups
+                - link "Quant Platforms" [ref=e187] [cursor=pointer]:
+                  - /url: /tags/Quant%20Platforms
+          - listitem [ref=e188]:
+            - article [ref=e189]:
+              - generic [ref=e190]:
+                - generic [ref=e191]: Industry
+                - generic [ref=e192]: ·
+                - generic [ref=e193]: Agent
+                - generic [ref=e194]: ·
+                - time [ref=e195]: 2026年5月8日
+              - heading "Agent Infra 与框架演进观察" [level=2] [ref=e196]:
+                - link "Agent Infra 与框架演进观察" [ref=e197] [cursor=pointer]:
+                  - /url: /industry/agent-infra-framework-evolution
+              - paragraph [ref=e198]: 记忆、工具网关、工作流编排与评测——Agent 基础设施正在从 demo 脚本走向可运维服务。
+              - generic [ref=e199]:
+                - link "Agent Infra" [ref=e200] [cursor=pointer]:
+                  - /url: /tags/Agent%20Infra
+                - link "AI Infra" [ref=e201] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+                - link "Engineering Practice" [ref=e202] [cursor=pointer]:
+                  - /url: /tags/Engineering%20Practice
+      - region "项目地图" [ref=e203]:
+        - generic [ref=e204]:
+          - generic [ref=e205]:
+            - heading "项目地图" [level=2] [ref=e206]
+            - paragraph [ref=e207]: 长期项目与实验场：AtlasCore、OpsPilot 与本站点 DawelLab。
+          - link "项目索引" [ref=e208] [cursor=pointer]:
+            - /url: /projects
+        - list [ref=e209]:
+          - listitem [ref=e210]:
+            - article [ref=e211]:
+              - generic [ref=e212]:
+                - heading "AtlasCore" [level=2] [ref=e213]:
+                  - link "AtlasCore" [ref=e214] [cursor=pointer]:
+                    - /url: /projects/atlascore
+                - generic [ref=e215]: Active
+              - paragraph [ref=e216]: 长期技术资产与核心能力沉淀：模块化内核、清晰契约与可回归测试优先。
+              - generic [ref=e217]:
+                - paragraph [ref=e218]: Stack
+                - generic [ref=e219]:
+                  - link "TypeScript" [ref=e220] [cursor=pointer]:
+                    - /url: /tags/TypeScript
+                  - link "Astro" [ref=e221] [cursor=pointer]:
+                    - /url: /tags/Astro
+                  - link "Node.js" [ref=e222] [cursor=pointer]:
+                    - /url: /tags/Node.js
+              - generic [ref=e223]:
+                - link "AtlasCore" [ref=e224] [cursor=pointer]:
+                  - /url: /tags/AtlasCore
+                - link "AI Infra" [ref=e225] [cursor=pointer]:
+                  - /url: /tags/AI%20Infra
+          - listitem [ref=e226]:
+            - article [ref=e227]:
+              - generic [ref=e228]:
+                - heading "OpsPilot" [level=2] [ref=e229]:
+                  - link "OpsPilot" [ref=e230] [cursor=pointer]:
+                    - /url: /projects/opspilot
+                - generic [ref=e231]: Experimental
+              - paragraph [ref=e232]: 面向运维与可观测性的自动化实验：小步动作、强审计、可回放。
+              - generic [ref=e233]:
+                - paragraph [ref=e234]: Stack
+                - generic [ref=e235]:
+                  - link "Python" [ref=e236] [cursor=pointer]:
+                    - /url: /tags/Python
+                  - link "Prometheus" [ref=e237] [cursor=pointer]:
+                    - /url: /tags/Prometheus
+                  - link "Kubernetes" [ref=e238] [cursor=pointer]:
+                    - /url: /tags/Kubernetes
+              - generic [ref=e239]:
+                - link "OpsPilot" [ref=e240] [cursor=pointer]:
+                  - /url: /tags/OpsPilot
+                - link "LLM Ops" [ref=e241] [cursor=pointer]:
+                  - /url: /tags/LLM%20Ops
+          - listitem [ref=e242]:
+            - article [ref=e243]:
+              - generic [ref=e244]:
+                - heading "DawelLab" [level=2] [ref=e245]:
+                  - link "DawelLab" [ref=e246] [cursor=pointer]:
+                    - /url: /projects/dawellab
+                - generic [ref=e247]: Active
+              - paragraph [ref=e248]: 个人技术实验室站点：内容集合 + MDX，沉淀笔记、行业观察与项目日志。
+              - generic [ref=e249]:
+                - paragraph [ref=e250]: Stack
+                - generic [ref=e251]:
+                  - link "Astro" [ref=e252] [cursor=pointer]:
+                    - /url: /tags/Astro
+                  - link "React" [ref=e253] [cursor=pointer]:
+                    - /url: /tags/React
+                  - link "Tailwind CSS" [ref=e254] [cursor=pointer]:
+                    - /url: /tags/Tailwind%20CSS
+                  - link "MDX" [ref=e255] [cursor=pointer]:
+                    - /url: /tags/MDX
+              - generic [ref=e256]:
+                - link "DawelLab" [ref=e257] [cursor=pointer]:
+                  - /url: /tags/DawelLab
+                - link "Astro" [ref=e258] [cursor=pointer]:
+                  - /url: /tags/Astro
+      - region "联系方式" [ref=e259]:
+        - generic [ref=e261]:
+          - heading "联系方式" [level=2] [ref=e262]
+          - paragraph [ref=e263]: 仓库、订阅与关于页入口（占位链接可按需替换）。
+        - generic [ref=e264]:
+          - link "GitHub 代码与实验仓库" [ref=e265] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e266]: GitHub
+            - generic [ref=e267]: 代码与实验仓库
+          - link "Email 联系与协作" [ref=e268] [cursor=pointer]:
+            - /url: mailto:hello@example.com
+            - generic [ref=e269]: Email
+            - generic [ref=e270]: 联系与协作
+          - link "RSS 订阅更新" [ref=e271] [cursor=pointer]:
+            - /url: /rss.xml
+            - generic [ref=e272]: RSS
+            - generic [ref=e273]: 订阅更新
+          - link "About 站点与作者说明" [ref=e274] [cursor=pointer]:
+            - /url: /about
+            - generic [ref=e275]: About
+            - generic [ref=e276]: 站点与作者说明
+  - contentinfo [ref=e277]:
+    - generic [ref=e279]:
+      - generic [ref=e280]:
+        - paragraph [ref=e281]: DawelLab
+        - paragraph [ref=e282]: 个人技术实验室与公开知识库：AI Infra、Agent Workflow、Quant System、工程实践与行业信号。
+      - generic [ref=e283]:
+        - navigation "链接" [ref=e284]:
+          - link "GitHub" [ref=e285] [cursor=pointer]:
+            - /url: "#"
+          - link "Email" [ref=e286] [cursor=pointer]:
+            - /url: mailto:hello@example.com
+          - link "RSS" [ref=e287] [cursor=pointer]:
+            - /url: /rss.xml
+          - link "关于" [ref=e288] [cursor=pointer]:
+            - /url: /about
+        - paragraph [ref=e289]: © 2026 DawelLab

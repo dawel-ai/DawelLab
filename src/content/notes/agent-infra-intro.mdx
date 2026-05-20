@@ -1,0 +1,29 @@
+---
+title: Agent Infra 是什么
+date: 2026-05-01
+summary: 把 Agent 当成可部署、可观测、可回滚的服务，而不是一次性的 prompt 脚本。
+tags:
+  - Agent Infra
+  - AI Infra
+  - Engineering Practice
+status: published
+lang: zh
+featured: true
+draft: false
+visibility: public
+reviewStatus: reviewed
+humanReviewed: true
+aiGenerated: false
+---
+
+## 定义
+
+**Agent Infra** 指的是支撑智能体长期运行的一整套工程层：会话与状态、工具调用网关、策略与权限、队列与重试、评测与回归、以及和现有 CI/CD、可观测性栈的衔接。
+
+## 和「写个 Agent」的差别
+
+写 demo 时，关注点往往在模型与 prompt；一旦进入生产或半生产环境，瓶颈会迅速转移到**确定性、成本、延迟和安全**。Agent Infra 讨论的是：如何把「一次对话」变成「可运维的工作负载」。
+
+## 这一篇会作为系列起点
+
+后续会拆成调度、工具沙箱、轨迹存储、回归用例集等子话题；本篇只建立共同词汇，避免把「编排脚本」误当成「基础设施」。

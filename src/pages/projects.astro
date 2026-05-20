@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { collectionEntryPublicPublished } from '../lib/contentFilters';
+
+const entries = await getCollection('projects', collectionEntryPublicPublished);
+entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title="Projects — DawelLab" description="项目与实验：AtlasCore、OpsPilot、DawelLab。" canonical="/projects">
+  <div class="space-y-8">
+    <SectionHeader
+      title="项目"
+      titleKey="pages.projects.title"
+      titleId="projects-page-heading"
+      variant="page"
+      description="项目卡片由 projects 集合生成；详情页展示 MDX 正文与元数据。"
+      descriptionKey="pages.projects.description"
+    />
+
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-labelledby="projects-page-heading">
+      {
+        entries.map((entry) => (
+          <li class="h-full">
+            <ProjectCard
+              href={`/projects/${entry.id}`}
+              title={entry.data.title}
+              summary={entry.data.summary}
+              projectStatus={entry.data.projectStatus}
+              techStack={entry.data.techStack}
+              tags={entry.data.tags}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

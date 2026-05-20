@@ -1,0 +1,54 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Lab DawelLab" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: Lab
+        - generic [ref=e8]: DawelLab
+      - generic [ref=e9]:
+        - navigation "Primary" [ref=e10]:
+          - link "首页" [ref=e11] [cursor=pointer]:
+            - /url: /
+          - link "技术笔记" [ref=e12] [cursor=pointer]:
+            - /url: /notes
+          - link "项目" [ref=e13] [cursor=pointer]:
+            - /url: /projects
+          - link "近况" [ref=e14] [cursor=pointer]:
+            - /url: /now
+          - link "关于" [ref=e15] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e16]:
+          - button "更多" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 更多
+          - group "Theme" [ref=e20]:
+            - button "浅色" [ref=e21] [cursor=pointer]
+            - button "深色" [pressed] [ref=e22] [cursor=pointer]
+          - group "Language" [ref=e23]:
+            - button "中文" [pressed] [ref=e24] [cursor=pointer]
+            - button "English" [ref=e25] [cursor=pointer]
+  - main [ref=e26]:
+    - generic [ref=e28]:
+      - generic [ref=e30]:
+        - heading "搜索" [level=1] [ref=e31]
+        - paragraph [ref=e32]: 加载构建时生成的 search-index.json，在浏览器内即时过滤；无后端、无第三方检索服务。
+      - generic [ref=e33]:
+        - generic [ref=e34]: 关键词
+        - searchbox "关键词" [ref=e35]
+        - paragraph [ref=e36]: 已加载 14 条索引。
+      - list
+  - contentinfo [ref=e37]:
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - paragraph [ref=e41]: DawelLab
+        - paragraph [ref=e42]: 个人技术实验室与公开知识库：AI Infra、Agent Workflow、Quant System、工程实践与行业信号。
+      - generic [ref=e43]:
+        - navigation "链接" [ref=e44]:
+          - link "GitHub" [ref=e45] [cursor=pointer]:
+            - /url: "#"
+          - link "Email" [ref=e46] [cursor=pointer]:
+            - /url: mailto:hello@example.com
+          - link "RSS" [ref=e47] [cursor=pointer]:
+            - /url: /rss.xml
+          - link "关于" [ref=e48] [cursor=pointer]:
+            - /url: /about
+        - paragraph [ref=e49]: © 2026 DawelLab

@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { tagToParam } from '../lib/tagUrl';
+import { collectionEntryPublicPublished } from '../lib/contentFilters';
+
+const [notes, industry, projects, updates] = await Promise.all([
+  getCollection('notes', collectionEntryPublicPublished),
+  getCollection('industry', collectionEntryPublicPublished),
+  getCollection('projects', collectionEntryPublicPublished),
+  getCollection('updates', collectionEntryPublicPublished),
+]);
+
+const counts = new Map<string, number>();
+
+function addTags(tags: string[] | undefined) {
+  for (const t of tags ?? []) {
+    const k = t.trim();
+    if (!k) continue;
+    counts.set(k, (counts.get(k) ?? 0) + 1);
+  }
+}
+
+for (const e of notes) addTags(e.data.tags);
+for (const e of industry) addTags(e.data.tags);
+for (const e of projects) {
+  addTags(e.data.tags);
+  addTags(e.data.relatedTags);
+}
+for (const e of updates) addTags(e.data.tags);
+
+const sortedTags = [...counts.entries()].sort((a, b) => {
+  if (b[1] !== a[1]) return b[1] - a[1];
+  return a[0].localeCompare(b[0], 'zh');
+});
+---
+
+<BaseLayout
+  title="Tags — DawelLab"
+  description="按标签聚合 notes、industry、projects 与 updates。"
+  canonical="/tags"
+>
+  <div class="space-y-8">
+    <SectionHeader
+      title="标签"
+      titleKey="pages.tags.title"
+      titleId="tags-page-heading"
+      variant="page"
+      description="静态标签索引：点击标签查看跨内容类型的条目列表。"
+      descriptionKey="pages.tags.description"
+    />
+
+    <ul class="flex flex-wrap gap-2" aria-labelledby="tags-page-heading">
+      {
+        sortedTags.map(([tag, count]) => (
+          <li>
+            <a
+              href={`/tags/${tagToParam(tag)}`}
+              class="surface-card inline-flex items-center gap-2 px-3 py-2 text-sm text-theme-secondary transition-colors hover:text-theme"
+            >
+              <span>{tag}</span>
+              <span class="rounded-md bg-surface-elevated px-1.5 py-0.5 text-xs tabular-nums text-muted">
+                {count}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

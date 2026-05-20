@@ -1,0 +1,46 @@
+---
+import Container from './Container.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-theme-subtle bg-surface">
+  <Container class="py-10 sm:py-12">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <div class="max-w-md space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted-faint">DawelLab</p>
+        <p class="text-sm leading-relaxed text-muted" data-i18n="footer.tagline">
+          个人技术实验室与公开知识库：AI Infra、Agent Workflow、Quant System、工程实践与行业信号。
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4 sm:items-end">
+        <nav
+          aria-label="Footer"
+          data-i18n-aria="footer.links"
+          class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"
+        >
+          <a href="#" class="transition-colors hover:text-theme-secondary" data-i18n="footer.github">
+            GitHub
+          </a>
+          <a
+            href="mailto:hello@example.com"
+            class="transition-colors hover:text-theme-secondary"
+            data-i18n="footer.email"
+          >
+            Email
+          </a>
+          <a href="/rss.xml" class="transition-colors hover:text-theme-secondary" data-i18n="footer.rss">
+            RSS
+          </a>
+          <a href="/about" class="transition-colors hover:text-theme-secondary" data-i18n="footer.about">
+            关于
+          </a>
+        </nav>
+        <p class="text-xs text-muted-faint">
+          © {year} DawelLab
+        </p>
+      </div>
+    </div>
+  </Container>
+</footer>

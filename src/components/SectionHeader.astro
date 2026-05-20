@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  action?: { label: string; href: string };
+  titleId?: string;
+  titleKey?: string;
+  descriptionKey?: string;
+  actionKey?: string;
+  /** 列表页顶栏：更大标题 + h1 */
+  variant?: 'module' | 'page';
+}
+
+const {
+  title,
+  description,
+  action,
+  titleId,
+  titleKey,
+  descriptionKey,
+  actionKey,
+  variant = 'module',
+} = Astro.props;
+const isPage = variant === 'page';
+---
+
+<div
+  class="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4"
+>
+  <div class="min-w-0 space-y-2">
+    {
+      isPage ? (
+        <h1
+          class="text-2xl font-semibold tracking-tight text-theme sm:text-3xl"
+          id={titleId}
+          data-i18n={titleKey}
+        >
+          {title}
+        </h1>
+      ) : (
+        <h2
+          class="text-sm font-semibold uppercase tracking-[0.16em] text-muted"
+          id={titleId}
+          data-i18n={titleKey}
+        >
+          {title}
+        </h2>
+      )
+    }
+    {
+      description && (
+        <p class="max-w-2xl text-sm leading-relaxed text-muted" data-i18n={descriptionKey}>
+          {description}
+        </p>
+      )
+    }
+  </div>
+  {
+    action && (
+      <a
+        href={action.href}
+        class="shrink-0 text-sm font-medium text-muted underline-offset-4 transition-colors hover:text-theme-secondary"
+        data-i18n={actionKey}
+      >
+        {action.label}
+        <span aria-hidden="true" class="text-muted-faint">
+          {' '}
+          →
+        </span>
+      </a>
+    )
+  }
+</div>

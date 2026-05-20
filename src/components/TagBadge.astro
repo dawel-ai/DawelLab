@@ -1,0 +1,27 @@
+---
+import { tagToParam } from '../lib/tagUrl';
+
+interface Props {
+  tag: string;
+  /** 覆盖默认 `/tags/...` */
+  href?: string;
+  /** 仅展示、不可点（例如部分元数据场景） */
+  asSpan?: boolean;
+}
+
+const { tag, href, asSpan = false } = Astro.props;
+const to = href ?? `/tags/${tagToParam(tag)}`;
+
+const className = 'tag-badge';
+const linkClass = `${className}`;
+---
+
+{
+  asSpan ? (
+    <span class={className}>{tag}</span>
+  ) : (
+    <a href={to} class={linkClass}>
+      {tag}
+    </a>
+  )
+}

@@ -1,0 +1,39 @@
+---
+title: OpsPilot
+date: 2026-04-18
+summary: 面向运维与可观测性的自动化实验：小步动作、强审计、可回放。
+tags:
+  - OpsPilot
+  - LLM Ops
+status: published
+lang: zh
+featured: false
+draft: false
+visibility: public
+reviewStatus: reviewed
+humanReviewed: true
+aiGenerated: false
+projectStatus: experimental
+techStack:
+  - Python
+  - Prometheus
+  - Kubernetes
+relatedTags:
+  - AI Infra
+startedAt: 2026-01-15
+repoUrl: https://github.com/example/opspilot
+---
+
+## 动机
+
+运维场景里，模型最有价值的部分通常是**把多源信号聚合成可执行建议**；真正危险的是不受控的副作用链。OpsPilot 从「只读诊断」起步，再逐步开放写路径。
+
+## 设计约束
+
+- 动作白名单与审批钩子  
+- 全链路 trace id 贯穿  
+- 变更 diff 必须可读、可回滚  
+
+## 下一步
+
+把常见 runbook 固化成可组合步骤模板，让模型主要在「选择模板与填参」上工作，降低自由度换取稳定性。
